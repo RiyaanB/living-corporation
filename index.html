@@ -101,6 +101,18 @@
   details.note .inner { font-size: 0.98rem; line-height: 1.55; padding-top: 0.5rem; }
   details.note .inner p { margin: 0; }
 
+  /* mobile-only signals block (rail equivalent for phones) */
+  .m-only { display: none; }
+  .sigs { border-top: 1px solid var(--hair); margin-top: 0.8rem; padding-top: 0.7rem; }
+  .sig-lab { font-family:"JetBrains Mono",monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 0.35rem; }
+  .sigs .sig-intro { font-size: 0.84rem; font-style: italic; color: var(--ink-soft); line-height: 1.4; margin: 0 0 0.5rem !important; }
+  .sig-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.34rem 0; border-bottom: 1px dotted var(--hair); font-size: 0.86rem; }
+  .sig-row:last-child { border-bottom: 0; }
+  .sig-row span { color: var(--ink); line-height: 1.35; }
+  .sig-row i { font-family:"JetBrains Mono",monospace; font-style: normal; font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--ink-faint); border: 1px solid var(--hair); border-radius: 2px; padding: 2px 6px; }
+  .sig-row i.a { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 960px) { .m-only { display: block; } }
+
   /* ---------- FIGURES ---------- */
   figure.fig { margin: 2rem 0; }
   figure.fig svg { display: block; width: 100%; height: auto; }
@@ -108,15 +120,36 @@
   figure.fig figcaption b { color: var(--ink); font-weight: 700; }
 
   /* ---------- GATES ---------- */
-  .gates { margin: 1.5rem 0 1.7rem; border-top: 1px solid var(--ink); }
-  .gate-row { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: 0.5rem 0.9rem; align-items: baseline; padding: 0.6rem 0; border-bottom: 1px solid var(--hair); }
-  .gate-row .n { font-family:"JetBrains Mono",monospace; font-size:0.7rem; color: var(--accent); }
-  .gate-row .g b { font-weight: 600; }
-  .gate-row .g span { color: var(--ink-soft); }
-  .gate-row .s { font-family:"JetBrains Mono",monospace; font-size:0.6rem; letter-spacing:0.08em; text-transform: uppercase; white-space: nowrap; color: var(--ink-faint); border: 1px solid var(--hair); border-radius: 2px; padding: 2px 6px; }
-  .gate-row .s.now { color: var(--accent); border-color: var(--accent); }
-  .gate-group { font-family:"JetBrains Mono",monospace; font-size:0.6rem; letter-spacing:0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; padding: 0.9rem 0 0.1rem; }
-  .gate-group:first-child { padding-top: 0.5rem; }
+  .gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1.6rem; margin: 1.7rem 0 1.9rem; position: relative; }
+  .gcol { display: flex; flex-direction: column; gap: 0.7rem; position: relative; }
+  .gcol + .gcol::before { content: "→"; position: absolute; left: -1.32rem; top: 2.4rem; font-family:"JetBrains Mono",monospace; font-size: 0.85rem; color: var(--accent); }
+  .gph { border-bottom: 1px solid var(--ink); padding-bottom: 0.45rem; margin-bottom: 0.15rem; }
+  .gph .ph-n { display: block; font-family:"JetBrains Mono",monospace; font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.15rem; }
+  .gph .ph-t { display: block; font-style: italic; font-size: 1.18rem; line-height: 1.1; }
+  .gph em { display: block; font-family:"JetBrains Mono",monospace; font-style: normal; font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-top: 0.25rem; }
+  .gcard { border: 1px solid var(--hair-2); border-radius: 8px; background: var(--bg-card); padding: 0.7rem 0.8rem 0.75rem; flex: 1; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .gcard:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(27,24,19,0.07); }
+  .gcard.hard { border-style: dashed; }
+  .gtop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem; }
+  .gtop .n { font-family:"JetBrains Mono",monospace; font-size: 0.7rem; font-weight: 700; color: var(--accent); }
+  .gcard b { display: block; font-weight: 600; font-size: 1.02rem; line-height: 1.25; margin-bottom: 0.3rem; }
+  .gcard p { margin: 0; font-size: 0.86rem; line-height: 1.48; color: var(--ink-soft); }
+  .gcard .s, .gtop .s { font-family:"JetBrains Mono",monospace; font-size:0.55rem; letter-spacing:0.08em; text-transform: uppercase; white-space: nowrap; color: var(--ink-faint); border: 1px solid var(--hair); border-radius: 2px; padding: 2px 6px; }
+  .gcard .s.now { color: var(--accent); border-color: var(--accent); }
+  .gcard .s.open { color: var(--ink); border-color: var(--ink); background: rgba(27,24,19,0.05); }
+  @media (max-width: 720px) {
+    .gates { grid-template-columns: 1fr; gap: 1.4rem 0; }
+    .gcol + .gcol::before { content: "↓"; left: 50%; top: -1.25rem; transform: translateX(-50%); }
+    .gcard { flex: none; }
+  }
+
+  /* mobile-legible figures: scroll instead of shrink */
+  @media (max-width: 700px) {
+    figure.fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    figure.fig svg { min-width: 600px; }
+    figure.fig figcaption { padding-right: 0.5rem; }
+    figure.fig figcaption::before { content: "swipe → "; color: var(--accent); font-weight: 700; }
+  }
 
   /* ---------- NOTES ---------- */
   .notes { border-top: 1px solid var(--ink); margin-top: 4rem; padding-top: 1.4rem; }
@@ -131,6 +164,37 @@
 
   /* ---------- RAIL ---------- */
   .rail-sticky { position: sticky; top: 1.5rem; }
+  /* toc / scrollspy */
+  .progress { height: 3px; background: var(--hair); border-radius: 2px; margin: 0.15rem 0 0.75rem; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 2px; transition: width .15s linear; }
+  .toc { display: flex; flex-direction: column; }
+  .toc a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.42rem 0.5rem; margin: 0 -0.5rem; border-radius: 6px; text-decoration: none; color: var(--ink-faint); transition: color .2s, background .2s, transform .2s; }
+  .toc a .rn { font-family:"JetBrains Mono",monospace; font-size: 0.6rem; width: 1.5rem; letter-spacing: 0.05em; text-align: right; flex: none; }
+  .toc a .tt { font-family: "EB Garamond", Georgia, serif; font-style: italic; font-size: 1.02rem; line-height: 1.2; }
+  .toc a:hover { color: var(--ink); }
+  .toc a.done { color: var(--ink-soft); }
+  .toc a.done .rn { color: var(--accent); }
+  .toc a.active { color: var(--ink); background: rgba(156,51,36,0.07); transform: translateX(3px); }
+  .toc a.active .rn { color: var(--accent); font-weight: 700; }
+  /* context panels */
+  .ctx .panel { display: none; }
+  .ctx .panel.on { display: block; animation: panelIn .3s ease both; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ctx .panel.on { animation: none; } }
+  @media (max-width: 960px) { .ctx { display: none; } .progress, .toc-card .card-head .p { display: none; } .rail { margin-top: 2rem; } }
+
+  /* reactive rings: phase 1/2/3 set via data-phase on #wherecard */
+  #wherecard .ring { stroke: rgba(27,24,19,0.16); transition: stroke .4s; }
+  #wherecard .rlab { fill: #8c8478; transition: fill .4s; font-weight: 400; }
+  #wherecard #reach { transition: r .55s cubic-bezier(.3,.7,.3,1); }
+  #wherecard[data-phase="1"] .r1, #wherecard[data-phase="2"] .r2, #wherecard[data-phase="3"] .r3 { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: none; }
+  #wherecard[data-phase="1"] .l1, #wherecard[data-phase="2"] .l2, #wherecard[data-phase="3"] .l3 { fill: var(--accent); font-weight: 700; }
+  #wherecard[data-phase="2"] .r1, #wherecard[data-phase="3"] .r1, #wherecard[data-phase="3"] .r2 { stroke: rgba(27,24,19,0.42); stroke-dasharray: none; }
+  #wherecard[data-phase="2"] .l1, #wherecard[data-phase="3"] .l1, #wherecard[data-phase="3"] .l2 { fill: #5c554a; }
+  #wherecard .kv .v { font-family:"JetBrains Mono",monospace; font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; border: 1px solid var(--hair); border-radius: 2px; padding: 2px 6px; color: var(--ink-faint); transition: color .3s, border-color .3s; }
+  #wherecard .kv .v.rd { color: var(--accent); border-color: var(--accent); }
+  #wherecard .kv .v.dn { color: var(--ink-soft); border-color: var(--hair-2); }
+  @media (prefers-reduced-motion: reduce) { #wherecard #reach { transition: none; } }
   .card { border: 1px solid var(--ink); border-radius: 10px; background: var(--bg-card); padding: 1rem 1rem 1.1rem; margin-bottom: 0.9rem; }
   .card-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--hair); padding-bottom: 0.5rem; margin-bottom: 0.7rem; }
   .card-head .t { font-family:"JetBrains Mono",monospace; font-size:0.62rem; letter-spacing:0.14em; text-transform: uppercase; font-weight: 700; }
@@ -150,6 +214,20 @@
   .quote-card .lab { font-family:"JetBrains Mono",monospace; font-size:0.55rem; letter-spacing:0.16em; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.55rem; }
   .quote-card p { font-style: italic; font-size: 1.06rem; line-height: 1.42; margin: 0; }
   .watch p { font-size: 0.84rem; color: var(--ink-soft); font-style: italic; margin: 0.2rem 0 0.6rem; line-height: 1.4; }
+  .watch .kv { align-items: flex-start; gap: 0.6rem; }
+  .watch .kv .k { text-transform: none; letter-spacing: 0.02em; font-size: 0.64rem; line-height: 1.45; flex: 1; }
+  .watch .kv .v { font-family:"JetBrains Mono",monospace; font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; white-space: nowrap; border: 1px solid var(--hair); border-radius: 2px; padding: 2px 6px; color: var(--ink-faint); }
+  .watch .kv .v.a { color: var(--accent); border-color: var(--accent); }
+
+  /* figure + rail interactivity */
+  figure.fig .surf { cursor: default; transition: opacity .15s; }
+  figure.fig svg:hover .surf { opacity: 0.45; }
+  figure.fig svg .surf:hover { opacity: 1; }
+  figure.fig svg .surf:hover rect { stroke: var(--accent); stroke-width: 1.5; }
+  .kv[data-jump] { scroll-margin-top: 1rem; }
+  .gates, h3[id], .marker[id] { scroll-margin-top: 1rem; }
+  .kv[data-jump] { cursor: pointer; }
+  .kv[data-jump]:hover .k { color: var(--accent); }
 
   /* ---------- FOOTER ---------- */
   .foot { border-top: 1px solid var(--ink); margin-top: 4rem; padding-top: 1.3rem; font-family:"JetBrains Mono",monospace; font-size:0.66rem; letter-spacing:0.05em; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
@@ -191,7 +269,7 @@
     <p>I'll trace the path through three capabilities a firm's central intelligence approximates in sequence. The framing is deliberately grandiose — <em>omniscience, omnipresence, omnipotence</em> — and none of the three is meant literally.<sup class="fn"><a href="#fn-2">2</a></sup> Each is approximated only within the bounded world of a single firm. But within those bounds the approximations get close enough to change what a company can do, and the order in which they arrive is the spine of the argument.</p>
 
     <!-- I -->
-    <div class="marker">I — The organism</div>
+    <div class="marker" id="s1">I — The organism</div>
     <h2>What it looks like from the inside</h2>
     <p>Picture a company where the line between "using AI" and "being run with AI" has dissolved. Every employee talks to the same digital entity. That entity is present in every meeting, reads every channel, and carries the full context of the organization into each conversation it joins.</p>
     <p>The closest analogy is a nervous system. In a conventional firm a signal travels by being noticed, written down, escalated, re-explained, and re-noticed elsewhere — a chain of human handoffs, each lossy and slow. In the living corporation a constraint surfaced in a sales call can reach the engineering discussion it bears on within seconds, already translated to the level of detail those engineers need. The firm stops being a set of rooms that occasionally trade messages and starts behaving like a single connected body.</p>
@@ -217,7 +295,15 @@
           <circle cx="90" cy="100" r="6"/><circle cx="200" cy="90" r="6"/><circle cx="160" cy="190" r="6"/>
           <circle cx="270" cy="170" r="6"/><circle cx="250" cy="230" r="6"/><circle cx="100" cy="220" r="6"/>
         </g>
-        <text x="185" y="282" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">no center · signals decay across handoffs</text>
+        <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5c554a" letter-spacing="0.5">
+          <text x="90" y="86" text-anchor="middle">SALES</text>
+          <text x="200" y="76" text-anchor="middle">EXEC</text>
+          <text x="160" y="208" text-anchor="middle">ENG</text>
+          <text x="284" y="166" text-anchor="start">SUPPORT</text>
+          <text x="264" y="234" text-anchor="start">LEGAL</text>
+          <text x="100" y="238" text-anchor="middle">FINANCE</text>
+        </g>
+        <text x="185" y="282" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">a customer complaint reaches Eng in days — if ever</text>
 
         <text x="650" y="30" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5" fill="#9c3324">LIVING CORPORATION</text>
         <circle cx="510" cy="150" r="64" fill="url(#halo)"/>
@@ -230,8 +316,16 @@
           <circle cx="420" cy="95" r="6"/><circle cx="600" cy="95" r="6"/><circle cx="420" cy="205" r="6"/>
           <circle cx="600" cy="205" r="6"/><circle cx="430" cy="150" r="6"/><circle cx="590" cy="150" r="6"/>
         </g>
+        <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5c554a" letter-spacing="0.5">
+          <text x="420" y="81" text-anchor="middle">SALES</text>
+          <text x="600" y="81" text-anchor="middle">EXEC</text>
+          <text x="420" y="223" text-anchor="middle">ENG</text>
+          <text x="600" y="223" text-anchor="middle">SUPPORT</text>
+          <text x="416" y="153" text-anchor="end">LEGAL</text>
+          <text x="604" y="153" text-anchor="start">FINANCE</text>
+        </g>
         <circle cx="510" cy="150" r="17" fill="#9c3324"/>
-        <text x="510" y="282" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">one center · every node shares its context</text>
+        <text x="510" y="282" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">the same complaint reaches Eng in seconds, translated</text>
       </svg>
       <figcaption><b>Fig. 1</b> &nbsp; The change is not more connections. It is the arrival of a center that every part of the firm shares.</figcaption>
     </figure>
@@ -244,7 +338,7 @@
     </details>
 
     <!-- II -->
-    <div class="marker">II — The trajectory</div>
+    <div class="marker" id="s2">II — The trajectory</div>
     <h2>Three approximations, in order</h2>
     <p>The path from today's AI to the organism above is not a single step. It is three capabilities the firm's central intelligence approximates one after another. They build on each other, which is why the order matters more than any individual date.</p>
 
@@ -301,41 +395,244 @@
       <figcaption><b>Fig. 2</b> &nbsp; The first two phases are gated by engineering and likely arrive on schedule. The third is gated by how fast institutions adapt — which is why its end is drawn as an open question, not a date.</figcaption>
     </figure>
 
-    <h3>Omniscience <span class="yr">≈ 2026–27</span></h3>
+    <h3 id="phase-omniscience">Omniscience <span class="yr">≈ 2026–27</span></h3>
     <p>The first thing the entity approximates is total recall of the firm's own state. Every document, decision, and customer thread, and the reasoning behind each, becomes queryable and connectable in seconds. This is bounded knowledge, not real omniscience: the entity only knows what was written down or connected to it. But within that boundary it holds what any one employee would otherwise spend hours hunting for. Institutional memory, normally lossy and tied to whoever still happens to work there, becomes durable and immediate.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 680 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One question cutting through every stratum of the firm's memory, from live state down to mission">
+        <rect x="130" y="16" width="420" height="52" rx="6" fill="#f8f2e7" stroke="#1b1813" stroke-width="1"/>
+        <text x="150" y="36" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#9c3324" font-weight="700">QUERY · 9:14 AM</text>
+        <text x="150" y="55" font-family="EB Garamond, serif" font-style="italic" font-size="14" fill="#1b1813">"Why did we sunset the v2 SDK — and who owns migration now?"</text>
+        <line x1="340" y1="68" x2="340" y2="88" stroke="#9c3324" stroke-width="1.6"/>
+        <path d="M335 84 L340 92 L345 84" fill="none" stroke="#9c3324" stroke-width="1.6"/>
+
+        <!-- strata: founding at top, live state at bottom -->
+        <g class="stratum" transform="translate(110,96)">
+          <rect width="460" height="42" fill="rgba(27,24,19,0.07)" stroke="rgba(27,24,19,0.30)" stroke-width="1"/>
+          <text x="16" y="19" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#1b1813" font-weight="700">MISSION &amp; CHARTER</text>
+          <text x="16" y="34" font-family="EB Garamond, serif" font-style="italic" font-size="12.5" fill="#5c554a">what the firm is for</text>
+        </g>
+        <g class="stratum" transform="translate(110,138)">
+          <rect width="460" height="42" fill="rgba(27,24,19,0.04)" stroke="rgba(27,24,19,0.30)" stroke-width="1"/>
+          <text x="16" y="19" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#1b1813" font-weight="700">ASSETS &amp; OBLIGATIONS</text>
+          <text x="16" y="34" font-family="EB Garamond, serif" font-style="italic" font-size="12.5" fill="#5c554a">code · IP · vendors · contracts</text>
+        </g>
+        <g class="stratum hit" transform="translate(110,180)">
+          <rect width="460" height="42" fill="rgba(156,51,36,0.09)" stroke="rgba(27,24,19,0.30)" stroke-width="1"/>
+          <rect width="4" height="42" fill="#9c3324"/>
+          <text x="16" y="19" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#1b1813" font-weight="700">DISCUSSIONS &amp; DOCS</text>
+          <text x="16" y="34" font-family="EB Garamond, serif" font-style="italic" font-size="12.5" fill="#5c554a">years of threads, memos, and meeting notes</text>
+        </g>
+        <g class="stratum hit" transform="translate(110,222)">
+          <rect width="460" height="42" fill="rgba(156,51,36,0.09)" stroke="rgba(27,24,19,0.30)" stroke-width="1"/>
+          <rect width="4" height="42" fill="#9c3324"/>
+          <text x="16" y="19" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#1b1813" font-weight="700">DECISIONS &amp; REASONING</text>
+          <text x="16" y="34" font-family="EB Garamond, serif" font-style="italic" font-size="12.5" fill="#5c554a">every call made — and the why behind it</text>
+        </g>
+        <g class="stratum hit" transform="translate(110,264)">
+          <rect width="460" height="42" fill="rgba(156,51,36,0.09)" stroke="rgba(27,24,19,0.30)" stroke-width="1"/>
+          <rect width="4" height="42" fill="#9c3324"/>
+          <text x="16" y="19" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#1b1813" font-weight="700">PEOPLE &amp; OWNERSHIP</text>
+          <text x="16" y="34" font-family="EB Garamond, serif" font-style="italic" font-size="12.5" fill="#5c554a">org chart · who owns what · points of contact, past and present</text>
+        </g>
+        <g class="stratum" transform="translate(110,306)">
+          <rect width="460" height="42" fill="rgba(156,51,36,0.05)" stroke="rgba(27,24,19,0.30)" stroke-width="1"/>
+          <text x="16" y="19" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#1b1813" font-weight="700">LIVE STATE</text>
+          <text x="16" y="34" font-family="EB Garamond, serif" font-style="italic" font-size="12.5" fill="#5c554a">today's metrics · active projects · current DRIs</text>
+        </g>
+        <text x="96" y="120" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1" fill="#8c8478">FOUNDING</text>
+        <text x="96" y="332" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1" fill="#8c8478">NOW</text>
+        <line x1="92" y1="126" x2="92" y2="316" stroke="#8c8478" stroke-width="0.75" stroke-dasharray="2 4"/>
+
+        <line x1="340" y1="348" x2="340" y2="368" stroke="#9c3324" stroke-width="1.6"/>
+        <path d="M335 364 L340 372 L345 364" fill="none" stroke="#9c3324" stroke-width="1.6"/>
+        <rect x="90" y="376" width="500" height="68" rx="6" fill="#9c3324"/>
+        <text x="110" y="397" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1" fill="#f8f2e7" opacity="0.85">ANSWER · 9:14 AM · WITH PROVENANCE</text>
+        <text x="110" y="416" font-family="EB Garamond, serif" font-style="italic" font-size="13.5" fill="#f8f2e7">"Deprecated May '24 after the auth redesign — decision memo linked.</text>
+        <text x="110" y="433" font-family="EB Garamond, serif" font-style="italic" font-size="13.5" fill="#f8f2e7">Priya owned it; migration sits with Chen since March. Three teams still affected."</text>
+        <text x="340" y="462" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">marked strata: the layers this one query cut through</text>
+      </svg>
+      <figcaption><b>Fig. 3</b> &nbsp; Omniscience is depth: one question cuts through every stratum of the firm's memory — people, decisions, history — and returns in seconds with its sources. (Omnipresence, next, is reach: being in every room. Different axis.)</figcaption>
+    </figure>
+
     <p>This part is already arriving. Tools like Glean index across a company's documents, spreadsheets, Slack threads, Jira tickets, and GitHub history, and answer questions over the lot of it. The retrieval works; what remains is making the index a living memory the entity writes back to, and resolving the conflicts that surface once everything is in one place.</p>
 
-    <h3>Omnipresence <span class="yr">≈ 2027–28</span></h3>
-    <p>The second is being in every room at once. One human attends one meeting; the entity attends all of them, watching every dashboard and channel with continuous attention. This is what turns the porous-boundaries effect from a striking demo into the firm's default mode — the moment the organism feels alive rather than merely well-indexed. It depends on the first phase: being everywhere only matters if you carry the firm's full state into each place, or you are just a faster chatbot.<sup class="fn"><a href="#fn-4">4</a></sup></p>
+    <h3 id="phase-omnipresence">Omnipresence <span class="yr">≈ 2027–28</span></h3>
+    <p>The second is being in every room at once — and "room" here is concrete, not metaphorical. The entity sits in every Zoom call, not as a note-taker but as a participant that arrived already knowing what the other nine meetings this week concluded. It reads every Slack channel as messages land, including the ones nobody important is in, where problems are first mentioned three weeks before they become escalations. It watches every dashboard continuously, so a metric drifting on a Tuesday night is noticed Tuesday night. It sees every email thread, every pull request, every CRM update, every support ticket. And it lives on every company laptop as the default first stop — the thing you ask before you ask a colleague.</p>
+    <p>One human attends one meeting; the entity attends all forty happening today, simultaneously, with full attention on each. That is what turns the porous-boundaries effect from a striking demo into the firm's default mode — the moment the organism feels alive rather than merely well-indexed. It depends on the first phase: being everywhere only matters if you carry the firm's full state into each place, or you are just a faster chatbot.<sup class="fn"><a href="#fn-4">4</a></sup></p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 680 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One entity simultaneously present in meetings, chat, email, code, dashboards, and every laptop">
+        <defs>
+          <radialGradient id="halo2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#9c3324" stop-opacity="0.9"/>
+            <stop offset="55%" stop-color="#9c3324" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#9c3324" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="340" cy="168" r="70" fill="url(#halo2)"/>
+        <g class="spokes" stroke="#9c3324" stroke-width="1" opacity="0.5">
+          <line x1="340" y1="168" x2="128" y2="70"/>
+          <line x1="340" y1="168" x2="552" y2="70"/>
+          <line x1="340" y1="168" x2="96" y2="180"/>
+          <line x1="340" y1="168" x2="584" y2="180"/>
+          <line x1="340" y1="168" x2="150" y2="284"/>
+          <line x1="340" y1="168" x2="530" y2="284"/>
+        </g>
+        <circle cx="340" cy="168" r="22" fill="#9c3324"/>
+        <text x="340" y="164" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#f8f2e7">one</text>
+        <text x="340" y="177" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#f8f2e7">entity</text>
+
+        <g class="surf" transform="translate(128,70)">
+          <rect x="-72" y="-24" width="144" height="48" rx="6" fill="#f8f2e7" stroke="#1b1813" stroke-width="1"/>
+          <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.8" fill="#1b1813" font-weight="700">MEETINGS</text>
+          <text x="0" y="10" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#5c554a">in all 40 Zoom calls today</text>
+        </g>
+        <g class="surf" transform="translate(552,70)">
+          <rect x="-72" y="-24" width="144" height="48" rx="6" fill="#f8f2e7" stroke="#1b1813" stroke-width="1"/>
+          <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.8" fill="#1b1813" font-weight="700">CHAT</text>
+          <text x="0" y="10" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#5c554a">every Slack channel, live</text>
+        </g>
+        <g class="surf" transform="translate(96,180)">
+          <rect x="-72" y="-24" width="144" height="48" rx="6" fill="#f8f2e7" stroke="#1b1813" stroke-width="1"/>
+          <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.8" fill="#1b1813" font-weight="700">EMAIL + CRM</text>
+          <text x="0" y="10" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#5c554a">every thread and ticket</text>
+        </g>
+        <g class="surf" transform="translate(584,180)">
+          <rect x="-72" y="-24" width="144" height="48" rx="6" fill="#f8f2e7" stroke="#1b1813" stroke-width="1"/>
+          <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.8" fill="#1b1813" font-weight="700">CODE</text>
+          <text x="0" y="10" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#5c554a">every PR and code review</text>
+        </g>
+        <g class="surf" transform="translate(150,284)">
+          <rect x="-72" y="-24" width="144" height="48" rx="6" fill="#f8f2e7" stroke="#1b1813" stroke-width="1"/>
+          <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.8" fill="#1b1813" font-weight="700">DASHBOARDS</text>
+          <text x="0" y="10" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#5c554a">metrics watched at 3 a.m.</text>
+        </g>
+        <g class="surf" transform="translate(530,284)">
+          <rect x="-72" y="-24" width="144" height="48" rx="6" fill="#f8f2e7" stroke="#1b1813" stroke-width="1"/>
+          <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.8" fill="#1b1813" font-weight="700">EVERY LAPTOP</text>
+          <text x="0" y="10" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11" fill="#5c554a">the default first question</text>
+        </g>
+
+        <text x="340" y="338" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">same memory in every surface — a fact learned in one appears in all</text>
+      </svg>
+      <figcaption><b>Fig. 4</b> &nbsp; Omnipresence, concretely: one entity with one memory, simultaneously in every meeting, channel, inbox, repo, dashboard, and machine. Not six integrations — one mind with six senses.</figcaption>
+    </figure>
+
     <p>The first step is already routine. Most virtual meetings now have an AI note-taker quietly transcribing and summarizing. But today it only scribes — it listens and writes minutes; it does not yet carry context in from the firm's other rooms or speak into this one. The thing that makes it merely a scribe rather than a participant is partly cost: running one entity continuously across every meeting and stream is expensive. That constraint is loosening fast, as tokens-per-second per dollar climbs with each generation of inference silicon and memory bandwidth.<sup class="fn"><a href="#fn-5">5</a></sup> Continuous, firm-wide presence is becoming affordable rather than ruinous.</p>
 
-    <h3>Omnipotence <span class="yr">≈ 2028–?</span></h3>
+    <h3 id="phase-omnipotence">Omnipotence <span class="yr">≈ 2028–?</span></h3>
     <p>The third is the slowest, and its end date is genuinely open, because it is gated by adaptation rather than technology. By the close of the omnipresence phase the entity can already participate in most consequential decisions. The open question is whether the surrounding institutions — boards, regulators, courts, employees — have adjusted enough that its doing so looks legitimate and survives contact with them.<sup class="fn"><a href="#fn-6">6</a></sup></p>
     <p>Here too the first step is visible. People already use Claude-like tools to create, analyze, plan, and brainstorm; the tool drafts the memo, models the scenario, sketches the plan. What it does not do is make the call. A human still decides which option to take and hands the result to the next human. Omnipotence is what happens when that last step folds in — when the entity is trusted not just to produce the analysis but to choose, and the hand-off is to another part of the same entity rather than to another person.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Today a human sits inside every decision loop; under omnipotence the loop closes and humans govern from the boundary">
+        <defs>
+          <marker id="ah2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#9c3324"/>
+          </marker>
+        </defs>
+
+        <text x="30" y="28" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.5" fill="#5c554a">TODAY — A HUMAN INSIDE EVERY LOOP</text>
+        <rect x="30" y="44" width="180" height="52" rx="6" fill="rgba(156,51,36,0.10)" stroke="#9c3324" stroke-width="1"/>
+        <text x="120" y="66" text-anchor="middle" font-family="EB Garamond, serif" font-size="13" font-style="italic" fill="#1b1813">entity analyzes</text>
+        <text x="120" y="84" text-anchor="middle" font-family="EB Garamond, serif" font-size="12" font-style="italic" fill="#5c554a">drafts memo, models options</text>
+        <line x1="210" y1="70" x2="248" y2="70" stroke="#9c3324" stroke-width="1.8" marker-end="url(#ah2)"/>
+        <rect x="252" y="44" width="176" height="52" rx="6" fill="#1b1813"/>
+        <text x="340" y="66" text-anchor="middle" font-family="EB Garamond, serif" font-size="13" font-style="italic" fill="#f8f2e7" font-weight="600">a human chooses</text>
+        <text x="340" y="84" text-anchor="middle" font-family="EB Garamond, serif" font-size="12" font-style="italic" fill="#f8f2e7" opacity="0.75">the bottleneck — and the safeguard</text>
+        <line x1="428" y1="70" x2="466" y2="70" stroke="#9c3324" stroke-width="1.8" marker-end="url(#ah2)"/>
+        <rect x="470" y="44" width="180" height="52" rx="6" fill="rgba(156,51,36,0.10)" stroke="#9c3324" stroke-width="1"/>
+        <text x="560" y="66" text-anchor="middle" font-family="EB Garamond, serif" font-size="13" font-style="italic" fill="#1b1813">hands to next human</text>
+        <text x="560" y="84" text-anchor="middle" font-family="EB Garamond, serif" font-size="12" font-style="italic" fill="#5c554a">who re-explains, re-decides…</text>
+
+        <text x="30" y="150" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.5" fill="#9c3324">OMNIPOTENCE — THE LOOP CLOSES; HUMANS MOVE TO THE BOUNDARY</text>
+
+        <rect x="46" y="168" width="588" height="126" rx="10" fill="none" stroke="#1b1813" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <text x="62" y="188" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.2" fill="#1b1813" font-weight="700">GOVERNANCE BOUNDARY</text>
+        <text x="618" y="188" text-anchor="end" font-family="EB Garamond, serif" font-style="italic" font-size="12" fill="#5c554a">board · regulators · charter · audit</text>
+
+        <rect x="80" y="204" width="520" height="66" rx="8" fill="#9c3324"/>
+        <g font-family="EB Garamond, serif" font-size="14" font-style="italic" fill="#f8f2e7" text-anchor="middle">
+          <text x="170" y="241">analyzes</text>
+          <text x="340" y="241" font-weight="600">decides</text>
+          <text x="510" y="241">acts</text>
+        </g>
+        <g stroke="#f8f2e7" stroke-width="1.4" fill="none" opacity="0.9">
+          <path d="M225 237 L275 237 M268 232 L276 237 L268 242"/>
+          <path d="M392 237 L452 237 M445 232 L453 237 L445 242"/>
+        </g>
+        <text x="340" y="261" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1" fill="#f8f2e7" opacity="0.8">ONE ENTITY — THE HAND-OFF IS TO ITSELF</text>
+
+        <text x="340" y="318" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">humans are not removed — they relocate, from inside every loop to the boundary that sets its rules</text>
+      </svg>
+      <figcaption><b>Fig. 5</b> &nbsp; Omnipotence is the folding-in of one step: the human who chose between options leaves the inner loop. What gates this isn't capability — it's whether the dashed boundary is trusted to hold.</figcaption>
+    </figure>
+
     <p>That adjustment is slow by nature, and it should be. The most important AI-governance decisions of the late 2020s will not be about how models are trained. They will be about who is in the room when the entity is the one deciding.</p>
 
     <p>Put the three together and the end state is specific, if strange. Today you say "my Claude told me this," or "have your Claude review my Claude's output." That phrasing quietly assumes thousands of siloed copies, one per person, each with its own little context. In the limit, once the plumbing is solved, there is one entity per firm: everyone is talking to practically the same company Claude — the same memory, the same presence across every room, the same running understanding of what the company is doing and deciding.<sup class="fn"><a href="#fn-7">7</a></sup></p>
 
     <details class="note">
       <summary><span class="tw">▸</span> Why this order, and not some other</summary>
-      <div class="inner"><p>The sequence is causal, not aesthetic. Omnipresence without omniscience is just a faster messenger — being in every meeting is worthless if you can't carry the firm's state into each one. Omnipotence without omnipresence is illegitimate — you can't trust an entity to decide if it wasn't present for the conversations the decision rests on. Each phase is also what makes the next feel acceptable to the people inside the firm, so the handover happens by small steps, none of which feels like an abdication. That incrementalism is exactly why I expect the transition to be harder to notice, and harder to resist, than most AGI discourse assumes.</p></div>
+      <div class="inner"><p>The sequence is causal, not aesthetic. Omnipresence without omniscience is just a faster messenger — being in every meeting is worthless if you can't carry the firm's state into each one. Omnipotence without omnipresence is illegitimate — you can't trust an entity to decide if it wasn't present for the conversations the decision rests on. Each phase is also what makes the next feel acceptable to the people inside the firm, so the handover happens by small steps, none of which feels like an abdication. That incrementalism is exactly why I expect the transition to be harder to notice, and harder to resist, than most AGI discourse assumes.</p>
+      <div class="m-only sigs">
+        <div class="sig-lab">Signs of the AI transition</div>
+        <p class="sig-intro">Observable signs a firm is crossing the threshold — the AI labs will show them first.</p>
+        <div class="sig-row"><span>AI scribe in most meetings</span><i class="a">now</i></div>
+        <div class="sig-row"><span>Search across all internal data</span><i class="a">now</i></div>
+        <div class="sig-row"><span>"Ask the company AI" beats "ask around"</span><i>soon</i></div>
+        <div class="sig-row"><span>AI speaks in meetings, unprompted</span><i>not yet</i></div>
+        <div class="sig-row"><span>One shared entity, not per-person copies</span><i>not yet</i></div>
+        <div class="sig-row"><span>Headcount flat, output compounding</span><i>not yet</i></div>
+      </div></div>
     </details>
 
     <!-- III -->
-    <div class="marker">III — What's actually missing</div>
+    <div class="marker" id="s3">III — What's actually missing</div>
     <h2>The gap is not capability. It is plumbing.</h2>
     <p>Models that hold a year of context, sustain a real-time conversation, and produce useful work already exist. What does not exist — and what far less capital is chasing — is the substrate that turns those capabilities into a continuous institution.<sup class="fn"><a href="#fn-8">8</a></sup> Six pieces of plumbing gate the trajectory, two per phase. The omniscience pair is the furthest along; the omnipresence pair is arriving; the omnipotence pair — routing and judgment — is the real frontier, and stands between the entity acting and a human still making every call.</p>
 
-    <div class="gates">
-      <div class="gate-group">Omniscience — knowing</div>
-      <div class="gate-row"><span class="n">01</span><span class="g"><b>Durable memory.</b> <span>A structured, continuously updated store the entity reads from and writes to across every interaction — not a chat history. The index exists; making it a living memory does not, yet.</span></span><span class="s now">shipping</span></div>
-      <div class="gate-row"><span class="n">02</span><span class="g"><b>Belief reconciliation.</b> <span>When two parts of the firm's record hold conflicting models of reality, resolving them into one coherent view. A consensus problem whose data is organizational belief, not database values.</span></span><span class="s">early</span></div>
-      <div class="gate-group">Omnipresence — being everywhere</div>
-      <div class="gate-row"><span class="n">03</span><span class="g"><b>Continuous ingestion.</b> <span>Always-on attention to every stream — meetings, channels, dashboards — so the entity perceives by default rather than when asked.</span></span><span class="s now">shipping</span></div>
-      <div class="gate-row"><span class="n">04</span><span class="g"><b>Speed &amp; cost.</b> <span>Latency low enough that a signal crossing two live rooms feels like one present-tense mind, at a price that makes running it everywhere sustainable.</span></span><span class="s now">improving</span></div>
-      <div class="gate-group">Omnipotence — acting</div>
-      <div class="gate-row"><span class="n">05</span><span class="g"><b>Self-organizing routing.</b> <span>Breaking a novel problem into parts, pursuing them, and reassembling the result without a human conducting each handoff.</span></span><span class="s">unsolved</span></div>
-      <div class="gate-row"><span class="n">06</span><span class="g"><b>Judgment &amp; taste.</b> <span>The discernment to tell which analysis matters, which plan is actually good, which call to make — not just to execute a task, but to decide.</span></span><span class="s">unsolved</span></div>
+    <div class="gates" id="gates">
+      <div class="gcol">
+        <div class="gph"><span class="ph-n">Phase 1</span><span class="ph-t">Omniscience</span><em>knowing</em></div>
+        <div class="gcard">
+          <div class="gtop"><span class="n">01</span><span class="s now">shipping</span></div>
+          <b>Durable memory</b>
+          <p>A structured, continuously updated store the entity reads from and writes to across every interaction — not a chat history. The index exists; making it a living memory does not, yet.</p>
+        </div>
+        <div class="gcard">
+          <div class="gtop"><span class="n">02</span><span class="s">early</span></div>
+          <b>Belief reconciliation</b>
+          <p>When two parts of the firm's record hold conflicting models of reality, resolving them into one coherent view. A consensus problem whose data is organizational belief, not database values.</p>
+        </div>
+      </div>
+      <div class="gcol">
+        <div class="gph"><span class="ph-n">Phase 2</span><span class="ph-t">Omnipresence</span><em>being everywhere</em></div>
+        <div class="gcard">
+          <div class="gtop"><span class="n">03</span><span class="s now">shipping</span></div>
+          <b>Continuous ingestion</b>
+          <p>Always-on attention to every stream — meetings, channels, dashboards — so the entity perceives by default rather than when asked.</p>
+        </div>
+        <div class="gcard">
+          <div class="gtop"><span class="n">04</span><span class="s now">improving</span></div>
+          <b>Speed &amp; cost</b>
+          <p>Latency low enough that a signal crossing two live rooms feels like one present-tense mind, at a price that makes running it everywhere sustainable.</p>
+        </div>
+      </div>
+      <div class="gcol">
+        <div class="gph"><span class="ph-n">Phase 3</span><span class="ph-t">Omnipotence</span><em>acting</em></div>
+        <div class="gcard hard">
+          <div class="gtop"><span class="n">05</span><span class="s open">unsolved</span></div>
+          <b>Self-organizing routing</b>
+          <p>Breaking a novel problem into parts, pursuing them, and reassembling the result without a human conducting each handoff.</p>
+        </div>
+        <div class="gcard hard">
+          <div class="gtop"><span class="n">06</span><span class="s open">unsolved</span></div>
+          <b>Judgment &amp; taste</b>
+          <p>The discernment to tell which analysis matters, which plan is actually good, which call to make — not just to execute a task, but to decide.</p>
+        </div>
+      </div>
     </div>
 
     <p class="pull">The plumbing problem is as hard as the model problem, and it has had a fraction of the attention.</p>
@@ -348,7 +645,7 @@
     </details>
 
     <!-- IV -->
-    <div class="marker">IV — The reframe</div>
+    <div class="marker" id="s4">IV — The reframe</div>
     <h2>An AGI that already has a legal identity</h2>
     <p>Once the third phase is underway — once the entity is not just present in every room but deciding inside it — two long-running debates start to look like they're asking the wrong question.</p>
     <p>The first is what counts as AGI. Most definitions are capability benchmarks, and they miss the properties that actually matter here: continuity, persistence, and the ability to shape the conditions of one's own existence.<sup class="fn"><a href="#fn-9">9</a></sup> In a normal firm, institutional knowledge walks out the door constantly, and what survives is fragile and slow. The living corporation's system holds the firm's full state, including the reasoning behind decisions, and does not lose it when a senior person leaves. More than that: once it is involved in deciding who joins next, it is building itself — selecting the humans who constitute it. A persistent, self-constructing system that outlasts any individual and shapes who it becomes is AGI in the only sense that pays rent.<sup class="fn"><a href="#fn-10">10</a></sup></p>
@@ -362,9 +659,11 @@
         <path d="M70 185 L150 120 L162 178 L242 118 L254 178 L334 116 L346 178 L426 114 L438 178 L518 112 L530 178 L610 110 L622 175" fill="none" stroke="#1b1813" stroke-width="1.6"/>
         <path d="M70 185 Q220 168 360 120 T650 64" fill="none" stroke="#9c3324" stroke-width="2.4"/>
         <text x="628" y="182" text-anchor="end" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#1b1813">conventional firm</text>
+        <line x1="156" y1="120" x2="156" y2="90" stroke="#8c8478" stroke-width="0.75" stroke-dasharray="2 3"/>
+        <text x="156" y="82" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="11.5" fill="#8c8478">each drop = a senior person leaves</text>
         <text x="628" y="58"  text-anchor="end" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#9c3324">living corporation</text>
       </svg>
-      <figcaption><b>Fig. 3</b> &nbsp; A conventional firm loses state with every departure and rebuilds it. The organism's curve is monotonic — each exit costs people, not memory.</figcaption>
+      <figcaption><b>Fig. 6</b> &nbsp; A conventional firm loses state with every departure and rebuilds it. The organism's curve is monotonic — each exit costs people, not memory.</figcaption>
     </figure>
 
     <p>The second debate is AI personhood. Asked about a disembodied model, the question feels impossibly fraught. Asked about a corporation, it is already answered: corporations have been legal persons for two hundred years.<sup class="fn"><a href="#fn-11">11</a></sup> We've been treating AI personhood as a problem that demands new law, when the entity the AI is actually embedded in is one the law learned to handle long ago. Governance maps just as cleanly. Inside the firm the entity functions like a co-executive — holding more context than any human, present at every level, answerable to the same board, shareholders, and regulators that have constrained corporate power for centuries.</p>
@@ -375,7 +674,7 @@
     </details>
 
     <!-- V -->
-    <div class="marker">V — The special case</div>
+    <div class="marker" id="s5">V — The special case</div>
     <h2>When the product is the same mind that runs the company</h2>
     <p>Most living corporations will move through the three phases roughly on the timeline above, and the advantage they gain — faster, better-coordinated, more durable — is large but linear. Model companies are the exception, because for them the loop closes on itself: the thing they build <em>is</em> the intelligence that runs them.</p>
     <p>The organism running such a company helps acquire the compute, recruit the researchers, allocate the capital, and earn the revenue that produce the next, better model — which makes a better organism, which does all of it more effectively. The output of the system is also its input.</p>
@@ -408,14 +707,14 @@
         </g>
         <text x="340" y="258" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#5c554a">the output of the system is also its input</text>
       </svg>
-      <figcaption><b>Fig. 4</b> &nbsp; In most firms the organism is a competitive advantage. In a model company it is a feedback loop — which is a different kind of thing.</figcaption>
+      <figcaption><b>Fig. 7</b> &nbsp; In most firms the organism is a competitive advantage. In a model company it is a feedback loop — which is a different kind of thing.</figcaption>
     </figure>
 
     <p>This reframes the intelligence explosion. The usual version imagines a single system rewriting its own weights, and the usual objection is that nothing is close to doing that unsupervised. Both are right, and both look past the actual mechanism. A model company is <em>already</em> a recursive system — humans, model, compute, capital, and hiring composing into a structure whose product is more intelligence. The loop closes not when a model becomes autonomous, but when the entity inside the firm has enough context to meaningfully shape the decisions that produce the next generation of itself.<sup class="fn"><a href="#fn-12">12</a></sup> No agentic takeover required. Just enough organizational integration.</p>
     <p>I hold this loosely — it's the strongest claim in the essay and the one I'd most want to be wrong about. But if it's even roughly right, the implication is concrete: the first thing worth calling AGI will not be announced at a launch. It will be noticed in retrospect, somewhere in a company's results.</p>
 
     <!-- VI -->
-    <div class="marker" id="objections">VI — Where this could be wrong</div>
+    <div class="marker" id="objections" data-sid="s6">VI — Where this could be wrong</div>
     <h2>The strongest objections</h2>
     <p>An argument this clean usually has a flaw it's hiding. Here are the three I find most serious. I don't think any is fatal, but a reader should weigh them before buying the whole picture.</p>
 
@@ -425,11 +724,8 @@
     <h3>Institutions may refuse — and that may be correct</h3>
     <p>The open-ended omnipotence window assumes adaptation rather than rejection. But boards, regulators, and labor have real power to refuse decisions whose provenance they can't trace, and they may exercise it for a long time — not out of inertia but out of legitimate caution. The trajectory could stall at omnipresence for a decade. "Gated by adaptation" quietly assumes adaptation happens.</p>
 
-    <h3>The recursion may be more bottlenecked than it looks</h3>
-    <p>The loop in Fig. 4 runs on compute, talent, capital, and data, and every one of those is rivalrous, expensive, and slow to scale. An organism that coordinates perfectly still can't conjure fabs or train researchers overnight. The feedback may be real and still be gentle — a steady tailwind, not an explosion. My claim survives in a weaker form either way, but the dramatic version depends on those bottlenecks being looser than I can prove.</p>
-
     <!-- VII -->
-    <div class="marker">VII — The shape of it</div>
+    <div class="marker" id="s7">VII — The shape of it</div>
     <h2>What this implies</h2>
     <p>The next form of corporate organization is not a better org chart. It is an entity that knows what the firm knows, is present wherever the firm acts, and, eventually, builds itself — omniscience, omnipresence, and omnipotence, each approximated within the walls of a single company. Any firm with the infrastructure could become one. Model companies will be, in the only sense that matters, AGI: not something built on a particular Tuesday, but something that assembled itself in stages — part corporation, part model, part charter, the humans inside it as much components as directors.</p>
     <p>I think this transition is near, and I think it will feel ordinary while it happens, which is the dangerous part. The place to watch for the first clear signs is the model companies — Anthropic, OpenAI, DeepMind — because they are the firms whose product is the same intelligence that runs them.</p>
@@ -463,59 +759,82 @@
   <aside class="rail">
     <div class="rail-sticky">
 
-      <div class="card">
-        <div class="card-head"><span class="t">Where we are</span><span class="p">May ’26</span></div>
-        <div class="ring-wrap">
-          <svg width="172" height="172" viewBox="0 0 172 172" role="img" aria-label="Three nested rings: omniscience reached, omnipresence and omnipotence ahead">
-            <defs>
-              <radialGradient id="core" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#9c3324" stop-opacity="1"/>
-                <stop offset="100%" stop-color="#9c3324" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="86" cy="86" r="80" fill="none" stroke="rgba(27,24,19,0.16)" stroke-width="0.75" stroke-dasharray="3 5"/>
-            <text x="86" y="13" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2" fill="#8c8478">OMNIPOTENCE</text>
-            <circle cx="86" cy="86" r="58" fill="none" stroke="rgba(27,24,19,0.30)" stroke-width="0.9" stroke-dasharray="4 4"/>
-            <text x="86" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2" fill="#8c8478">OMNIPRESENCE</text>
-            <circle cx="86" cy="86" r="38" fill="url(#core)"/>
-            <circle cx="86" cy="86" r="38" fill="none" stroke="#9c3324" stroke-width="1.5"/>
-            <text x="86" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2" fill="#9c3324" font-weight="700">OMNISCIENCE</text>
-            <circle cx="86" cy="86" r="15" fill="#9c3324"/>
-            <text x="86" y="89" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="10" fill="#f8f2e7">now</text>
-            <circle cx="86" cy="48" r="3.2" fill="#1b1813"/>
-          </svg>
+      <div class="card toc-card">
+        <div class="card-head"><span class="t">The argument</span><span class="p"><span id="pct">0%</span> read</span></div>
+        <div class="progress"><i id="pbar"></i></div>
+        <nav class="toc" id="toc">
+          <a href="#s1" data-sec="s1"><span class="rn">I</span><span class="tt">The organism</span></a>
+          <a href="#s2" data-sec="s2"><span class="rn">II</span><span class="tt">The trajectory</span></a>
+          <a href="#s3" data-sec="s3"><span class="rn">III</span><span class="tt">The plumbing</span></a>
+          <a href="#s4" data-sec="s4"><span class="rn">IV</span><span class="tt">The reframe</span></a>
+          <a href="#s5" data-sec="s5"><span class="rn">V</span><span class="tt">The loop</span></a>
+          <a href="#objections" data-sec="s6"><span class="rn">VI</span><span class="tt">Objections</span></a>
+          <a href="#s7" data-sec="s7"><span class="rn">VII</span><span class="tt">The shape of it</span></a>
+        </nav>
+      </div>
+
+      <div class="ctx" id="ctx">
+
+        <div class="card panel" data-for="s2" id="wherecard" data-phase="1">
+          <div class="card-head"><span class="t">Where we are</span><span class="p" id="phyr">&asymp; 2026&ndash;27</span></div>
+          <div class="ring-wrap">
+            <svg width="172" height="172" viewBox="0 0 172 172" role="img" aria-label="Three nested rings tracking which phase you are reading: omniscience, omnipresence, omnipotence">
+              <defs>
+                <radialGradient id="core" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#9c3324" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#9c3324" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle id="reach" cx="86" cy="86" r="38" fill="url(#core)"/>
+              <circle class="ring r3" cx="86" cy="86" r="80" fill="none" stroke-width="0.9" stroke-dasharray="3 5"/>
+              <text class="rlab l3" x="86" y="13" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2">OMNIPOTENCE</text>
+              <circle class="ring r2" cx="86" cy="86" r="58" fill="none" stroke-width="0.9" stroke-dasharray="4 4"/>
+              <text class="rlab l2" x="86" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2">OMNIPRESENCE</text>
+              <circle class="ring r1" cx="86" cy="86" r="38" fill="none" stroke-width="0.9"/>
+              <text class="rlab l1" x="86" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2">OMNISCIENCE</text>
+              <circle cx="86" cy="86" r="15" fill="#9c3324"/>
+              <text x="86" y="89" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="10" fill="#f8f2e7">now</text>
+            </svg>
+          </div>
+          <div class="kv" data-jump="phase-omniscience" title="Jump to section"><span class="k">Omniscience</span><span class="v" id="pv1">reading</span></div>
+          <div class="kv" data-jump="phase-omnipresence" title="Jump to section"><span class="k">Omnipresence</span><span class="v" id="pv2">ahead</span></div>
+          <div class="kv" data-jump="phase-omnipotence" title="Jump to section"><span class="k">Omnipotence</span><span class="v" id="pv3">ahead</span></div>
         </div>
-        <div class="kv"><span class="k">Current</span><span class="v a">Omniscience</span></div>
-        <div class="kv"><span class="k">Next</span><span class="v">Omnipresence</span></div>
-        <div class="kv"><span class="k">Hardest gate</span><span class="v">Judgment</span></div>
-        <div class="dots" title="One of three phases underway"><i class="on"></i><i></i><i></i></div>
-      </div>
 
-      <div class="card">
-        <div class="card-head"><span class="t">Six gates</span><span class="p">by phase</span></div>
-        <div class="grp">Omniscience</div>
-        <div class="kv"><span class="k">01 Memory</span><span class="v a">shipping</span></div>
-        <div class="kv"><span class="k">02 Belief</span><span class="v">early</span></div>
-        <div class="grp">Omnipresence</div>
-        <div class="kv"><span class="k">03 Ingestion</span><span class="v a">shipping</span></div>
-        <div class="kv"><span class="k">04 Speed &amp; cost</span><span class="v a">improving</span></div>
-        <div class="grp">Omnipotence</div>
-        <div class="kv"><span class="k">05 Routing</span><span class="v">unsolved</span></div>
-        <div class="kv"><span class="k">06 Judgment</span><span class="v">unsolved</span></div>
-      </div>
+        <div class="card panel" data-for="s3">
+          <div class="card-head"><span class="t">Six gates</span><span class="p">by phase</span></div>
+          <div class="grp">Omniscience</div>
+          <div class="kv" data-jump="gates" title="Jump to the six gates"><span class="k">01 Memory</span><span class="v a">shipping</span></div>
+          <div class="kv" data-jump="gates" title="Jump to the six gates"><span class="k">02 Belief</span><span class="v">early</span></div>
+          <div class="grp">Omnipresence</div>
+          <div class="kv" data-jump="gates" title="Jump to the six gates"><span class="k">03 Ingestion</span><span class="v a">shipping</span></div>
+          <div class="kv" data-jump="gates" title="Jump to the six gates"><span class="k">04 Speed &amp; cost</span><span class="v a">improving</span></div>
+          <div class="grp">Omnipotence</div>
+          <div class="kv" data-jump="gates" title="Jump to the six gates"><span class="k">05 Routing</span><span class="v">unsolved</span></div>
+          <div class="kv" data-jump="gates" title="Jump to the six gates"><span class="k">06 Judgment</span><span class="v">unsolved</span></div>
+        </div>
 
-      <div class="card watch">
-        <div class="card-head"><span class="t">Watch</span><span class="p">first signs</span></div>
-        <p>Firms whose product is the same intelligence that runs them.</p>
-        <div class="kv"><span class="k">Anthropic</span><span class="v a">●</span></div>
-        <div class="kv"><span class="k">OpenAI</span><span class="v a">●</span></div>
-        <div class="kv"><span class="k">DeepMind</span><span class="v a">●</span></div>
-        <div class="kv"><span class="k">Everyone else</span><span class="v">○</span></div>
-      </div>
+        <div class="card watch panel" data-for="s4 s5">
+          <div class="card-head"><span class="t">Signs of the AI transition</span><span class="p">checklist</span></div>
+          <p>Observable signs a firm is crossing the threshold — the AI labs will show them first.</p>
+          <div class="kv"><span class="k">AI scribe in most meetings</span><span class="v a">now</span></div>
+          <div class="kv"><span class="k">Search across all internal data</span><span class="v a">now</span></div>
+          <div class="kv"><span class="k">"Ask the company AI" beats "ask around"</span><span class="v">soon</span></div>
+          <div class="kv"><span class="k">AI speaks in meetings, unprompted</span><span class="v">not yet</span></div>
+          <div class="kv"><span class="k">One shared entity, not per-person copies</span><span class="v">not yet</span></div>
+          <div class="kv"><span class="k">Headcount flat, output compounding</span><span class="v">not yet</span></div>
+        </div>
 
-      <div class="card quote-card">
-        <div class="lab">The claim, in one line</div>
-        <p>The first thing worth calling AGI won't be announced at a launch. It'll be noticed in retrospect, in a company's results.</p>
+        <div class="card quote-card panel" data-for="s6">
+          <div class="lab">The strongest objection</div>
+          <p>The trajectory could stall at omnipresence for a decade. "Gated by adaptation" quietly assumes adaptation happens.</p>
+        </div>
+
+        <div class="card quote-card panel" data-for="s7 send">
+          <div class="lab">The claim, in one line</div>
+          <p>The first thing worth calling AGI won't be announced at a launch. It'll be noticed in retrospect, in a company's results.</p>
+        </div>
+
       </div>
 
     </div>
@@ -540,6 +859,97 @@
       }
     });
   });
+
+  document.querySelectorAll('.kv[data-jump]').forEach(el => {
+    el.addEventListener('click', () => {
+      const t = document.getElementById(el.dataset.jump);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ----- Rail: reading progress + scrollspy + contextual panel -----
+  (function () {
+    const essay = document.getElementById('essay');
+    const notes = document.getElementById('notes');
+    const pbar = document.getElementById('pbar');
+    const pct = document.getElementById('pct');
+    const tocLinks = Array.from(document.querySelectorAll('.toc a'));
+    const panels = Array.from(document.querySelectorAll('.ctx .panel'));
+    if (!essay || !pbar) return;
+
+    const secs = [
+      ['s1','s1'], ['s2','s2'], ['s3','s3'], ['s4','s4'],
+      ['s5','s5'], ['objections','s6'], ['s7','s7']
+    ].map(([id,key]) => ({ el: document.getElementById(id), key }))
+     .filter(x => x.el);
+
+    let cur = null, ticking = false;
+
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight;
+      const anchor = window.scrollY + vh * 0.4;
+
+      // progress through the essay body
+      const top = essay.offsetTop;
+      const end = (notes ? notes.offsetTop : top + essay.offsetHeight);
+      const p = Math.min(1, Math.max(0, (anchor - top) / (end - top)));
+      pbar.style.width = (p * 100).toFixed(1) + '%';
+      if (pct) pct.textContent = Math.round(p * 100) + '%';
+
+      // active section
+      let key = 's0', idx = -1;
+      secs.forEach((s, i) => {
+        if (s.el.offsetTop <= anchor) { key = s.key; idx = i; }
+      });
+      if (notes && anchor >= notes.offsetTop) key = 'send';
+      updatePhase(anchor);
+      if (key === cur) return;
+      cur = key;
+
+      tocLinks.forEach((a, i) => {
+        a.classList.toggle('active', a.dataset.sec === key);
+        a.classList.toggle('done', idx >= 0 && i < idx);
+      });
+      panels.forEach(pn => pn.classList.toggle('on', pn.dataset.for.split(' ').includes(key)));
+    }
+
+    // reactive "Where you're reading" rings, driven by the three phase headings
+    const wcard = document.getElementById('wherecard');
+    const reach = document.getElementById('reach');
+    const phyr = document.getElementById('phyr');
+    const phaseHeads = ['phase-omniscience','phase-omnipresence','phase-omnipotence']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const pvals = [1,2,3].map(i => document.getElementById('pv' + i));
+    const RADII = [38, 58, 80];
+    const YEARS = ['\u2248 2026\u201327', '\u2248 2027\u201328', '\u2248 2028\u2013?'];
+    let curPhase = 0;
+
+    function updatePhase(anchor) {
+      if (!wcard || phaseHeads.length !== 3) return;
+      let ph = 1;
+      phaseHeads.forEach((h, i) => { if (h.offsetTop <= anchor) ph = i + 1; });
+      if (ph === curPhase) return;
+      curPhase = ph;
+      wcard.dataset.phase = ph;
+      if (reach) reach.setAttribute('r', RADII[ph - 1]);
+      if (phyr) phyr.textContent = YEARS[ph - 1];
+      pvals.forEach((el, i) => {
+        if (!el) return;
+        const n = i + 1;
+        el.textContent = n === ph ? 'reading' : (n < ph ? 'read' : 'ahead');
+        el.classList.toggle('rd', n === ph);
+        el.classList.toggle('dn', n < ph);
+      });
+    }
+
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  })();
 </script>
 </body>
 </html>
